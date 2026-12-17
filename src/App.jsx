@@ -42,7 +42,7 @@ export default function App() {
 
   useEffect(() => {
     const path = route.split("?")[0];
-    document.body.classList.toggle("is-admin", path === "/admin");
+    document.body.classList.toggle("is-admin", path === "/admin" || path.startsWith("/admin/"));
     return () => document.body.classList.remove("is-admin");
   }, [route]);
 
@@ -80,7 +80,10 @@ export default function App() {
   else if (path === "/cart") page = <CartPage lines={cartLines} setCart={setCart} notify={notify} />;
   else if (path === "/checkout") page = <CheckoutPage lines={cartLines} notify={notify} />;
   else if (path === "/contact") page = <ContactPage />;
-  else if (path === "/admin") page = <AdminPage products={products} setProducts={setProducts} categories={categories} setCategories={setCategories} setCart={setCart} notify={notify} />;
+  else if (path === "/admin" || path === "/admin/products" || path === "/admin/categories") {
+    const view = path === "/admin/products" ? "products" : path === "/admin/categories" ? "categories" : "overview";
+    page = <AdminPage view={view} products={products} setProducts={setProducts} categories={categories} setCategories={setCategories} setCart={setCart} notify={notify} />;
+  }
   else page = <HomePage products={products} categories={categories} onAdd={addToCart} />;
 
   return (

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Building2, Check, Hammer, Package, Warehouse } from "lucide-react";
 import { money, productPrice } from "../utils/catalog";
+import StyledSelect from "./StyledSelect";
 
 const CATEGORY_ICONS = {
   Cement: Package,
@@ -45,13 +46,20 @@ export function ProductCard({ item, onAdd }) {
           <span className="product-unit">{item.unit}</span>
         </div>
         {item.variants?.length > 0 && (
-          <select className="variant-select" value={variant} onChange={(event) => setVariant(event.target.value)} aria-label={`Choose ${item.name} variant`}>
-            {item.variants.map((entry) => <option key={entry.name} value={entry.name}>{entry.name}{entry.price == null ? " · Price to confirm" : ` · ${money(entry.price)}`}</option>)}
-          </select>
+          <StyledSelect
+            className="variant-select"
+            value={variant}
+            options={item.variants.map((entry) => ({
+              value: entry.name,
+              label: `${entry.name}${entry.price == null ? " · Price to confirm" : ` · ${money(entry.price)}`}`
+            }))}
+            onChange={setVariant}
+            ariaLabel={`Choose ${item.name} variant`}
+          />
         )}
         <p className={`stock-state ${item.inStock === false ? "out" : ""}`}>{item.inStock === false ? "Currently unavailable" : "In stock"}</p>
         <div className="add-row">
-          <input className="qty-input" type="number" min="1" max="99" value={quantity} onChange={(event) => setQuantity(Math.min(99, Math.max(1, Number(event.target.value) || 1)))} aria-label={`Quantity for ${item.name}`} />
+          <input className="qty-input" type="number" min="1" max="99" step="1" inputMode="numeric" value={quantity} onChange={(event) => setQuantity(Math.min(99, Math.max(1, parseInt(event.target.value, 10) || 1)))} aria-label={`Quantity for ${item.name}`} />
           <button className="button button-small" type="button" disabled={item.inStock === false} onClick={add}>{added ? <><Check size={14} /> Added</> : "Add to cart"}</button>
         </div>
       </div>

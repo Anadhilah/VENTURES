@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { ChevronRight, Menu, ShoppingCart, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ChevronRight, Home, Menu, Package, Phone, ShoppingCart, X } from "lucide-react";
 import logoMark from "../images/logo-mark.png";
 
 export function Brand({ light = false }) {
@@ -14,6 +14,25 @@ export function Brand({ light = false }) {
 export function Header({ cartCount }) {
   const [open, setOpen] = useState(false);
   const path = location.hash.replace(/^#/, "") || "/";
+  useEffect(() => {
+    const closeOnWideScreen = () => {
+      if (window.innerWidth > 680) setOpen(false);
+    };
+    window.addEventListener("resize", closeOnWideScreen);
+    return () => window.removeEventListener("resize", closeOnWideScreen);
+  }, []);
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+  useEffect(() => {
+    document.body.classList.toggle("mobile-menu-open", open);
+    return () => document.body.classList.remove("mobile-menu-open");
+  }, [open]);
   return (
     <>
       <div className="announcement"><span>Reliable building supplies in Obuasi</span><a href="tel:+233244115408">Call us: 0244 115408</a></div>
@@ -23,10 +42,10 @@ export function Header({ cartCount }) {
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
         <nav className={`main-nav ${open ? "open" : ""}`} aria-label="Main navigation">
-          <a className={!path || path === "/" ? "active" : ""} href="#/" onClick={() => setOpen(false)}>Home</a>
-          <a className={path.startsWith("/products") ? "active" : ""} href="#/products" onClick={() => setOpen(false)}>Products</a>
-          <a className={path === "/contact" ? "active" : ""} href="#/contact" onClick={() => setOpen(false)}>Contact</a>
-          <a className="nav-cart" href="#/cart" onClick={() => setOpen(false)}><ShoppingCart size={16} /> Cart <span className="cart-count">{cartCount}</span></a>
+          <a className={!path || path === "/" ? "active" : ""} href="#/" onClick={() => setOpen(false)}><Home size={17} /><span>Home</span></a>
+          <a className={path.startsWith("/products") ? "active" : ""} href="#/products" onClick={() => setOpen(false)}><Package size={17} /><span>Products</span></a>
+          <a className={path === "/contact" ? "active" : ""} href="#/contact" onClick={() => setOpen(false)}><Phone size={17} /><span>Contact</span></a>
+          <a className="nav-cart" href="#/cart" onClick={() => setOpen(false)}><ShoppingCart size={17} /><span>Cart</span><span className="cart-count">{cartCount}</span></a>
         </nav>
       </header>
     </>
