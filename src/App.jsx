@@ -14,11 +14,22 @@ export default function App() {
   const [products, setProducts] = useState(() => {
     const stored = readStored(STORAGE.products, null);
     const items = Array.isArray(stored) ? stored : SEED_PRODUCTS;
-    return items.map((item) =>
-      item.id === "leyland-paint" || /paint/i.test(item.name)
+    const merged = items.map((item) => {
+      const seed = SEED_PRODUCTS.find((entry) => entry.id === item.id);
+      const normalized = item.id === "leyland-paint" || /paint/i.test(item.name)
         ? { ...item, category: "Paint" }
-        : item
-    );
+        : item;
+      if (!seed) return normalized;
+      return {
+        ...normalized,
+        image: normalized.image || seed.image,
+        variantImages: normalized.variantImages || seed.variantImages
+      };
+    });
+    SEED_PRODUCTS.forEach((seed) => {
+      if (!merged.some((item) => item.id === seed.id)) merged.push(seed);
+    });
+    return merged;
   });
   const [categories, setCategories] = useState(() => {
     const stored = readStored(STORAGE.categories, CATEGORY_NAMES);

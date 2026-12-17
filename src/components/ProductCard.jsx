@@ -31,6 +31,10 @@ export function ProductCard({ item, onAdd }) {
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const price = productPrice(item, variant);
+  const displayItem = {
+    ...item,
+    image: item.variantImages?.[variant] || item.image
+  };
   const add = () => {
     onAdd(item, variant, quantity);
     setAdded(true);
@@ -38,7 +42,7 @@ export function ProductCard({ item, onAdd }) {
   };
   return (
     <article className="product-card">
-      <div className="product-photo"><ProductImage item={item} /><span className="product-tag">{item.category}</span></div>
+      <div className="product-photo"><ProductImage item={displayItem} /><span className="product-tag">{item.category}</span></div>
       <div className="product-info">
         <p className="product-category">{item.category}</p><h3>{item.name}</h3>
         <div className="product-meta">

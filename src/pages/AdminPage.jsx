@@ -61,18 +61,8 @@ export default function AdminPage({ view = "overview", products, setProducts, ca
     let variants;
     try { variants = parseVariants(String(data.get("variants") || "")); }
     catch (error) { notify(error.message, true); return; }
-    const imageUrl = String(data.get("image") || "").trim();
-    if (imageUrl) {
-      try {
-        const url = new URL(imageUrl);
-        if (!["http:", "https:"].includes(url.protocol)) throw new Error();
-      } catch {
-        notify("Enter a valid HTTP or HTTPS product image URL.", true);
-        return;
-      }
-    }
     const existing = products.find((item) => item.id === id);
-    const record = { id: existing?.id || `product-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name, category, unit, price, variants, image: selectedUpload || String(data.get("image") || "").trim() || existing?.image || "", inStock: data.get("inStock") === "true", hidden: existing?.hidden || false, popular: data.get("popular") === "on" };
+    const record = { id: existing?.id || `product-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, name, category, unit, price, variants, image: selectedUpload || existing?.image || "", inStock: data.get("inStock") === "true", hidden: existing?.hidden || false, popular: data.get("popular") === "on" };
     setProducts((current) => existing ? current.map((item) => item.id === id ? record : item) : [record, ...current]);
     setEditingId(null); setSelectedUpload(""); setUploadName("");
     notify(existing ? "Product changes saved on this device." : "Product added on this device.");
@@ -150,7 +140,6 @@ export default function AdminPage({ view = "overview", products, setProducts, ca
                 <div className="form-field"><label htmlFor="admin-price">Price (GH₵)</label><input id="admin-price" name="price" type="number" inputMode="decimal" min="0" max="1000000" step="0.01" defaultValue={edited?.price == null ? "" : edited.price} placeholder="Leave blank for call for price" /></div>
                 <div className="form-field"><label htmlFor="admin-stock">Availability</label><StyledSelect key={`stock-${edited?.id || "new"}`} id="admin-stock" name="inStock" required defaultValue={edited?.inStock === false ? "false" : "true"} options={[{ value: "true", label: "In stock" }, { value: "false", label: "Unavailable" }]} ariaLabel="Product availability" /></div>
                 <div className="form-field full"><label htmlFor="admin-variants">Variants <span className="muted">(optional)</span></label><textarea id="admin-variants" name="variants" maxLength="500" placeholder={"White|call\nBlue|call"} defaultValue={(edited?.variants || []).map((variant) => `${variant.name}|${variant.price == null ? "call" : variant.price}`).join("\n")} /><span className="form-hint">Maximum 12 lines. Format: variant name|price.</span></div>
-                <div className="form-field full"><label htmlFor="admin-image-url">Product image URL <span className="muted">(optional)</span></label><input id="admin-image-url" name="image" type="url" maxLength="2048" defaultValue={edited?.image && !selectedUpload ? edited.image : ""} placeholder="https://example.com/product.jpg" /></div>
                 <div className="form-field full"><label className="admin-check"><input type="checkbox" name="popular" defaultChecked={edited?.popular || false} /> <span><strong>Feature this product</strong><small>Show in popular picks on the storefront</small></span></label></div>
                 <div className="form-field full admin-form-actions"><button className="button" type="submit">{edited ? "Save changes" : "Publish product"} <Check size={16} /></button>{edited && <button className="button button-secondary" type="button" onClick={() => { setEditingId(null); setSelectedUpload(""); setUploadName(""); }}>Cancel</button>}</div>
               </div>

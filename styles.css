@@ -2430,3 +2430,91 @@ button { min-width: 0; }
   .admin-login-form h2 { font-size: 25px; }
   .admin-signout { min-height: 36px; }
 }
+
+/* Live contact map */
+.contact-map-section {
+  margin-top: 8px;
+  padding-bottom: 76px;
+}
+.contact-map-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.contact-map-heading .eyebrow { margin-bottom: 7px; }
+.contact-map-heading h2 {
+  margin: 0 0 5px;
+  color: #1b2c38;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -.04em;
+}
+.contact-map-heading div > p:last-child {
+  margin: 0;
+  color: #73808a;
+  font-size: 12px;
+}
+.contact-directions {
+  min-height: 44px;
+  flex: 0 0 auto;
+}
+.contact-map-frame {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  border: 1px solid #dbe6ef;
+  border-radius: 16px;
+  background: #edf3f7;
+  box-shadow: 0 16px 38px rgba(17,24,39,.08);
+}
+.contact-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+.contact-map-location {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  min-width: 210px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 11px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 12px 28px rgba(17,24,39,.14);
+  backdrop-filter: blur(10px);
+}
+.contact-map-location > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  border-radius: 9px;
+  color: #fff;
+  background: linear-gradient(135deg, #1478d4, #0b63b3);
+}
+.contact-map-location div { display: grid; gap: 2px; }
+.contact-map-location strong { color: #1b2c38; font-size: 11px; }
+.contact-map-location small { color: #73808a; font-size: 9px; }
+
+@media (max-width: 680px) {
+  .contact-map-section { padding-bottom: 48px; }
+  .contact-map-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .contact-directions { width: 100%; }
+  .contact-map-frame { height: 330px; border-radius: 13px; }
+  .contact-map-location {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    min-width: 0;
+  }
+}
