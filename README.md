@@ -1,15 +1,24 @@
-# Tawiah Ventures frontend
+# Tawiah Ventures storefront
 
-A mobile-first, static storefront frontend for Tawiah Ventures. It can be hosted on any static web host; no build step or package installation is required.
+A mobile-first React storefront for Tawiah Ventures, built with Vite and reusable React components. Lucide provides a consistent SVG icon system instead of text or emoji glyphs.
+
+## Source structure
+
+- `src/App.jsx` — application state and route selection
+- `src/pages/` — Home, Products, Cart, Checkout, Contact and Admin pages
+- `src/components/` — reusable layout, product card and summary components
+- `src/data/catalog.js` — seed catalogue and categories
+- `src/utils/catalog.js` — storage, pricing and formatting helpers
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static file server. Product images and web fonts use external Unsplash and Google Fonts URLs; the storefront remains usable if those assets are unavailable.
+Run `npm install`, then `npm run dev`. Create a production bundle with `npm run build`. Product images and web fonts use external Unsplash and Google Fonts URLs; the storefront remains usable if those assets are unavailable.
 
 ## Included
 
 - Home, product search and category filters, product cards, cart, checkout and contact pages.
 - Shopping cart and catalogue edits saved to the current browser's local storage.
+- Professional catalogue admin with local image upload, drag-and-drop, inventory metrics, search, hide/show and category management.
 - WhatsApp order message with current catalogue prices, delivery/pickup details and call-for-price lines.
 - A local admin preview for managing categories and editing, hiding, adding and deleting products, including variant prices and small product image uploads.
 
