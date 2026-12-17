@@ -205,7 +205,6 @@
 }
 .contact-card:hover { border-color: #ccdacf; transform: translateY(-4px); box-shadow: 0 16px 32px rgba(25,45,37,.08); }
 .contact-card .category-icon { transition: transform .35s var(--ease-spring), background .2s; }
-.contact-card:hover .category-icon { transform: rotate(-7deg) scale(1.07); background: #dfeadd; }
 .summary-card, .form-card {
   box-shadow: 0 12px 30px rgba(25,45,37,.045);
   border-radius: 12px;
@@ -1137,7 +1136,6 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .form-card { border-color: #e0e7ef; }
 .summary-total { color: #111827; }
 .contact-card:hover { border-color: #bdd4ea; box-shadow: 0 16px 32px rgba(17,24,39,.08); }
-.contact-card:hover .category-icon { background: linear-gradient(145deg, #1478d4, #0b63b3); }
 .site-footer {
   background: linear-gradient(145deg, #111827 0%, #182235 65%, #0b4f96 100%);
 }
@@ -1900,7 +1898,6 @@ button { min-width: 0; }
 .hero-badge svg,
 .trust-icon svg,
 .category-icon svg,
-.contact-card .category-icon svg,
 .page-banner-icon svg,
 .cta-call > svg:first-child,
 .main-nav .nav-cart > svg {
@@ -1912,18 +1909,15 @@ button { min-width: 0; }
 }
 .trust-icon svg,
 .category-icon svg,
-.contact-card .category-icon svg,
 .page-banner-icon svg {
   animation: icon-gentle-float 3.8s ease-in-out infinite;
 }
 .trust-item:nth-child(2) .trust-icon svg,
-.category-card:nth-child(2n) .category-icon,
-.contact-card:nth-child(2) .category-icon svg {
+.category-card:nth-child(2n) .category-icon {
   animation-delay: -.9s;
 }
 .trust-item:nth-child(3) .trust-icon svg,
-.category-card:nth-child(3n) .category-icon,
-.contact-card:nth-child(3) .category-icon svg {
+.category-card:nth-child(3n) .category-icon {
   animation-delay: -1.8s;
 }
 .cta-call > svg:first-child {
@@ -1935,7 +1929,6 @@ button { min-width: 0; }
 .nav-cart:hover > svg,
 .trust-item:hover .trust-icon svg,
 .category-card:hover .category-icon svg,
-.contact-card:hover .category-icon svg,
 .cta-call:hover > svg:first-child,
 .hero-badge:hover svg,
 .page-banner-icon:hover svg {
@@ -2177,10 +2170,18 @@ button { min-width: 0; }
 .contact-card .category-icon {
   position: relative;
   z-index: 2;
-  isolation: isolate;
   width: 46px;
   height: 46px;
   border-radius: 12px;
+}
+.contact-card .category-icon,
+.contact-card .category-icon svg,
+.contact-card:hover .category-icon,
+.contact-card:hover .category-icon svg {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto;
 }
 .contact-card h2 { margin-top: 2px; }
 .contact-card h2,
