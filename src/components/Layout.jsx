@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { ChevronRight, Menu, ShoppingCart, X } from "lucide-react";
-import logo from "../images/logo.jpeg";
+import logoMark from "../images/logo-mark.png";
 
 export function Brand({ light = false }) {
   return (
     <a className={`brand ${light ? "brand-light" : ""}`} href="#/" aria-label="Tawiah Ventures home">
-      <span className="brand-mark brand-logo" aria-hidden="true"><img src={logo} alt="" /></span>
+      <span className="brand-mark brand-logo" aria-hidden="true"><img src={logoMark} alt="" /></span>
       <span className="brand-copy"><strong>Tawiah Ventures</strong><small>Everything needed for building</small></span>
     </a>
   );

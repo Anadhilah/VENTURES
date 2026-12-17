@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Check, Edit3, Eye, EyeOff, FolderCog, LayoutDashboard, Package, PackageCheck, Plus, Search, Trash2, Upload, X, ImagePlus } from "lucide-react";
-import logo from "../images/logo.jpeg";
+import logoMark from "../images/logo-mark.png";
 import { ProductImage } from "../components/ProductCard";
 import { money } from "../utils/catalog";
 
@@ -87,7 +87,7 @@ export default function AdminPage({ products, setProducts, categories, setCatego
   return (
     <section className="admin-shell">
       <aside className="admin-sidebar" aria-label="Admin navigation">
-        <div className="admin-sidebar-brand"><span className="brand-mark brand-logo"><img src={logo} alt="Tawiah Ventures" /></span><div><strong>Tawiah Ventures</strong><small>Store administration</small></div></div>
+        <div className="admin-sidebar-brand"><span className="brand-mark brand-logo"><img src={logoMark} alt="Tawiah Ventures" /></span><div><strong>Tawiah Ventures</strong><small>Store administration</small></div></div>
         <nav><button type="button" className={adminTab === "overview" ? "active" : ""} onClick={() => navigateAdmin("overview")}><LayoutDashboard size={17} /> Overview</button><button type="button" className={adminTab === "products" ? "active" : ""} onClick={() => navigateAdmin("products")}><Package size={17} /> Products <span>{products.length}</span></button><button type="button" className={adminTab === "categories" ? "active" : ""} onClick={() => navigateAdmin("categories")}><FolderCog size={17} /> Categories</button></nav>
         <a className="admin-view-store" href="#/" target="_blank" rel="noopener"><Eye size={16} /> View storefront</a>
       </aside>
