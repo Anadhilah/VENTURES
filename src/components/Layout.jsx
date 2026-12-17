@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { ChevronRight, Home, Menu, Package, Phone, ShoppingCart, X } from "lucide-react";
 import logoMark from "../images/logo-mark.png";
 
-export function Brand({ light = false }) {
+export function Brand({ light = false, onClick }) {
   return (
-    <a className={`brand ${light ? "brand-light" : ""}`} href="#/" aria-label="Tawiah Ventures home">
+    <a className={`brand ${light ? "brand-light" : ""}`} href="#/" aria-label="Tawiah Ventures home" onClick={onClick}>
       <span className="brand-mark brand-logo" aria-hidden="true"><img src={logoMark} alt="" /></span>
       <span className="brand-copy"><strong>Tawiah Ventures</strong><small>Everything needed for building</small></span>
     </a>
@@ -35,7 +35,6 @@ export function Header({ cartCount }) {
   }, [open]);
   return (
     <>
-      <div className="announcement"><span>Reliable building supplies in Obuasi</span><a href="tel:+233244115408">Call us: 0244 115408</a></div>
       <header className="site-header">
         <Brand />
         <button className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -53,13 +52,25 @@ export function Header({ cartCount }) {
 }
 
 export function Footer() {
+  const [adminClicks, setAdminClicks] = useState(0);
+  const activateAdmin = (event) => {
+    event.preventDefault();
+    const next = adminClicks + 1;
+    setAdminClicks(next);
+    window.clearTimeout(activateAdmin.timer);
+    activateAdmin.timer = window.setTimeout(() => setAdminClicks(0), 1200);
+    if (next >= 3) {
+      setAdminClicks(0);
+      window.location.hash = "/admin/login";
+    }
+  };
   return (
     <footer className="site-footer">
       <div className="footer-main">
-        <div className="footer-brand"><Brand light /><p>Quality materials for your next big idea.</p></div>
+        <div className="footer-brand"><Brand light onClick={activateAdmin} /><p>Quality materials for your next big idea.</p></div>
         <div><h2>Visit us</h2><p>Box 395, Obuasi<br />Dunkwa-Junction, Ghana</p></div>
         <div><h2>Talk to our team</h2><p><a href="tel:+233244115408">0244 115408</a><br /><a href="tel:+233547269414">0547 269414</a></p></div>
-        <div className="footer-links"><h2>Explore</h2><a href="#/products">Shop products</a><a href="#/contact">Contact & directions</a><a href="#/admin">Admin preview</a></div>
+        <div className="footer-links"><h2>Explore</h2><a href="#/products">Shop products</a><a href="#/contact">Contact & directions</a></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Tawiah Ventures</span><span>Made for builders in Ghana</span></div>
     </footer>
@@ -68,4 +79,20 @@ export function Footer() {
 
 export function Breadcrumb({ title }) {
   return <div className="container breadcrumb"><a href="#/">Home</a> <ChevronRight size={11} /> {title}</div>;
+}
+
+export function PageBanner({ eyebrow, title, description, icon: Icon, className = "" }) {
+  return (
+    <section className={`page-banner ${className}`}>
+      <div className="page-banner-grid" aria-hidden="true" />
+      <div className="container page-banner-inner">
+        <div className="page-banner-copy">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h1>{title}</h1>
+          {description && <p>{description}</p>}
+        </div>
+        {Icon && <span className="page-banner-icon"><Icon size={30} /></span>}
+      </div>
+    </section>
+  );
 }

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { Breadcrumb } from "../components/Layout";
+import { ArrowRight, ClipboardCheck } from "lucide-react";
+import { Breadcrumb, PageBanner } from "../components/Layout";
 import SummaryCard from "../components/SummaryCard";
 import { money } from "../utils/catalog";
 import StyledSelect from "../components/StyledSelect";
@@ -9,7 +9,15 @@ export default function CheckoutPage({ lines, notify }) {
   const [fulfilment, setFulfilment] = useState("");
   const phonePattern = /^(?:0\d{9}|\+233\d{9}|233\d{9})$/;
   const namePattern = /^[A-Za-zÀ-ÖØ-öø-ÿ'’-]+(?:[ A-Za-zÀ-ÖØ-öø-ÿ'’-]+)*$/;
-  if (!lines.length) return <><Breadcrumb title="Checkout" /><section className="container"><div className="page-title"><h1>Nothing to check out yet.</h1><p>Add some products to your cart to continue.</p></div><a className="button" href="#/products">Browse products</a></section><div className="section" /></>;
+  if (!lines.length) return (
+    <>
+      <Breadcrumb title="Checkout" />
+      <PageBanner eyebrow="Checkout" title="Nothing to check out yet." description="Add the materials you need and then return here to place your order." icon={ClipboardCheck} className="checkout-banner" />
+      <section className="container page-content-section">
+        <div className="empty-state"><ClipboardCheck size={28} /><h2>Your order is waiting</h2><p>Add some products to your cart to continue.</p><a className="button" href="#/products">Browse products</a></div>
+      </section>
+    </>
+  );
   const submit = (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -45,7 +53,8 @@ export default function CheckoutPage({ lines, notify }) {
   return (
     <>
       <Breadcrumb title="Checkout" />
-      <section className="container"><div className="page-title"><p className="eyebrow">Almost there</p><h1>Place your order.</h1><p>Send your order on WhatsApp and our team will confirm your total.</p></div><div className="checkout-layout">
+      <PageBanner eyebrow="Almost there" title="Place your order." description="Send your order on WhatsApp and our team will confirm your total." icon={ClipboardCheck} className="checkout-banner" />
+      <section className="container page-content-section"><div className="checkout-layout">
         <form className="form-card" onSubmit={submit}><h2>Your details</h2><div className="form-grid">
           <div className="form-field"><label htmlFor="customer-name">Full name *</label><input id="customer-name" name="name" autoComplete="name" required minLength="2" maxLength="100" pattern="[A-Za-zÀ-ÖØ-öø-ÿ'’\- ]+" title="Use letters, spaces, apostrophes or hyphen only" placeholder="Your name" /></div>
           <div className="form-field"><label htmlFor="customer-phone">Phone number *</label><input id="customer-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required minLength="10" maxLength="25" pattern="[0+0-9 ()\-]+" title="Enter a valid Ghana number, e.g. 0244 000000 or +233244000000" placeholder="e.g. 0244 000000" /></div>

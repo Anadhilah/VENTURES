@@ -6,6 +6,7 @@ import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import ContactPage from "./pages/ContactPage";
 import AdminPage from "./pages/AdminPage";
+import AdminLoginPage from "./pages/AdminLoginPage";
 import { STORAGE, SEED_PRODUCTS, CATEGORY_NAMES } from "./data/catalog";
 import { readStored, productPrice } from "./utils/catalog";
 
@@ -30,6 +31,7 @@ export default function App() {
   });
   const [route, setRoute] = useState(location.hash.replace(/^#/, "") || "/");
   const [toast, setToast] = useState(null);
+  const [adminSession, setAdminSession] = useState(() => sessionStorage.getItem("tawiah.admin.preview") === "active");
 
   useEffect(() => {
     const onHash = () => {
@@ -80,9 +82,27 @@ export default function App() {
   else if (path === "/cart") page = <CartPage lines={cartLines} setCart={setCart} notify={notify} />;
   else if (path === "/checkout") page = <CheckoutPage lines={cartLines} notify={notify} />;
   else if (path === "/contact") page = <ContactPage />;
+  else if (path === "/admin/login") {
+    page = <AdminLoginPage onLogin={(name) => {
+      sessionStorage.setItem("tawiah.admin.preview", "active");
+      sessionStorage.setItem("tawiah.admin.name", name);
+      setAdminSession(true);
+      window.location.hash = "/admin";
+    }} />;
+  }
   else if (path === "/admin" || path === "/admin/products" || path === "/admin/categories") {
+    if (!adminSession) {
+      window.location.hash = "/admin/login";
+      page = <AdminLoginPage onLogin={(name) => {
+        sessionStorage.setItem("tawiah.admin.preview", "active");
+        sessionStorage.setItem("tawiah.admin.name", name);
+        setAdminSession(true);
+        window.location.hash = "/admin";
+      }} />;
+    } else {
     const view = path === "/admin/products" ? "products" : path === "/admin/categories" ? "categories" : "overview";
     page = <AdminPage view={view} products={products} setProducts={setProducts} categories={categories} setCategories={setCategories} setCart={setCart} notify={notify} />;
+    }
   }
   else page = <HomePage products={products} categories={categories} onAdd={addToCart} />;
 

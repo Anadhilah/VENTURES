@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Check, Edit3, Eye, EyeOff, FolderCog, LayoutDashboard, Package, PackageCheck, Plus, Search, Trash2, Upload, X, ImagePlus } from "lucide-react";
+import { Check, Edit3, Eye, EyeOff, FolderCog, LayoutDashboard, LockKeyhole, Package, PackageCheck, Plus, Search, Trash2, Upload, X, ImagePlus } from "lucide-react";
 import logoMark from "../images/logo-mark.png";
 import { ProductImage } from "../components/ProductCard";
 import { money } from "../utils/catalog";
@@ -114,6 +114,12 @@ export default function AdminPage({ view = "overview", products, setProducts, ca
           <a className={view === "categories" ? "active" : ""} href="#/admin/categories"><FolderCog size={17} /> Categories</a>
         </nav>
         <a className="admin-view-store" href="#/"><Eye size={16} /> View storefront</a>
+        <button className="admin-signout" type="button" onClick={() => {
+          sessionStorage.removeItem("tawiah.admin.preview");
+          sessionStorage.removeItem("tawiah.admin.name");
+          window.location.hash = "/admin/login";
+          window.location.reload();
+        }}><LockKeyhole size={16} /> Sign out</button>
       </aside>
       <div className="admin-workspace">
         <header className="admin-topbar"><div><p>Catalogue management</p><h1>{view === "products" ? (edited ? "Edit product" : "Products") : view === "categories" ? "Categories" : "Overview"}</h1></div><div className="admin-status"><span /> Local catalogue <strong>Live</strong></div></header>
