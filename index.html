@@ -9,6 +9,17 @@
     <meta name="apple-mobile-web-app-title" content="Tawiah Ventures">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#111827">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("tawiah.theme");
+          var dark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (_) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
     <meta name="description" content="Everything needed for building. Order cement, iron rods, roofing, tools and more from Tawiah Ventures in Obuasi.">
     <title>Tawiah Ventures | Everything needed for building</title>
     <link rel="icon" type="image/png" sizes="any" href="/favicon.png">

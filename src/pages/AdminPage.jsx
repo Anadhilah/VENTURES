@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Check, Edit3, Eye, EyeOff, FolderCog, LayoutDashboard, LockKeyhole, Package, PackageCheck, Plus, Search, Trash2, Upload, X, ImagePlus } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Check, Edit3, Eye, EyeOff, FolderCog, LayoutDashboard, LockKeyhole, Moon, Package, PackageCheck, Plus, Search, Sun, Trash2, Upload, X, ImagePlus } from "lucide-react";
 import logoMark from "../images/logo-mark.png";
 import { ProductImage } from "../components/ProductCard";
 import { money } from "../utils/catalog";
@@ -27,6 +27,11 @@ export default function AdminPage({ view = "overview", products, setProducts, ca
   const [selectedUpload, setSelectedUpload] = useState("");
   const [uploadName, setUploadName] = useState("");
   const [dragging, setDragging] = useState(false);
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("tawiah.theme", theme);
+  }, [theme]);
   const edited = products.find((item) => item.id === editingId);
   const visible = products.filter((item) => `${item.name} ${item.category}`.toLowerCase().includes(search.toLowerCase()));
   const inStockCount = products.filter((item) => item.inStock !== false && !item.hidden).length;
@@ -103,6 +108,10 @@ export default function AdminPage({ view = "overview", products, setProducts, ca
           <a className={view === "products" ? "active" : ""} href="#/admin/products"><Package size={17} /> Products <span>{products.length}</span></a>
           <a className={view === "categories" ? "active" : ""} href="#/admin/categories"><FolderCog size={17} /> Categories</a>
         </nav>
+        <button className="admin-theme-toggle" type="button" aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}>
+          {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+          <span>{theme === "light" ? "Dark mode" : "Light mode"}</span>
+        </button>
         <a className="admin-view-store" href="#/"><Eye size={16} /> View storefront</a>
         <button className="admin-signout" type="button" onClick={() => {
           sessionStorage.removeItem("tawiah.admin.preview");

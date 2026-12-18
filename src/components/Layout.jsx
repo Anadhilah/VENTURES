@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ChevronRight, Home, Menu, Package, Phone, ShoppingCart, X } from "lucide-react";
+import { ChevronRight, Home, Menu, Moon, Package, Phone, ShoppingCart, Sun, X } from "lucide-react";
 import logoMark from "../images/logo-mark.png";
 
 export function Brand({ light = false, onClick }) {
@@ -13,7 +13,16 @@ export function Brand({ light = false, onClick }) {
 
 export function Header({ cartCount }) {
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("tawiah.theme");
+    if (saved === "dark" || saved === "light") return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
   const path = location.hash.replace(/^#/, "") || "/";
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("tawiah.theme", theme);
+  }, [theme]);
   useEffect(() => {
     const closeOnWideScreen = () => {
       if (window.innerWidth > 680) setOpen(false);
@@ -46,6 +55,15 @@ export function Header({ cartCount }) {
           <a className={path === "/contact" ? "active" : ""} href="#/contact" onClick={() => setOpen(false)}><Phone size={17} /><span>Contact</span></a>
           <a className="nav-cart" href="#/cart" onClick={() => setOpen(false)}><ShoppingCart size={17} /><span>Cart</span><span className="cart-count">{cartCount}</span></a>
         </nav>
+        <button
+          className="theme-toggle"
+          type="button"
+          aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}
+        >
+          {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
+        </button>
       </header>
     </>
   );

@@ -40,6 +40,14 @@ import leylandPaint from "../images/leylandPaint.jpg";
 import masonTrowel from "../images/mason'strowel.jpg";
 import pickaxe from "../images/pickAxe.jpg";
 import supremePaint from "../images/supremePaint.jpg";
+import nail1Inch from "../images/1 niche nail 70gh.jpg";
+import nail1HalfInch from "../images/1 half nail  70gh.jpg";
+import rod38 from "../images/3by8tod.jpg";
+import bindingWireSmall from "../images/Coil of Bwire small 60gh.jpg";
+import bindingWireBig from "../images/Coil of Bwire big 70gh.jpg";
+import wheelbarrowBlue from "../images/Wheel barrow blue 700gh.jpg";
+import wheelbarrowSilver from "../images/Wheel barrow silver 600gh.jpg";
+import wheelbarrowBlueBlack from "../images/Wheel barrow blue black color  750gh.jpg";
 
 export const seedProduct = (id, name, category, price, unit, variants = [], options = {}) =>
   ({ id, name, category, price, unit, variants, image: "", inStock: true, hidden: false, popular: false, ...options });
@@ -56,11 +64,11 @@ export const SEED_PRODUCTS = [
   seedProduct("rod-14mm", "14mm Iron Rod", "Iron rods", 73.5, "length", [], { image: rod14mm }),
   seedProduct("rod-15mm", "15mm Iron Rod", "Iron rods", null, "length", [], { image: rod15mm }),
   seedProduct("rod-16mm", "16mm Iron Rod", "Iron rods", 98, "length", [], { image: rod16mm }),
-  seedProduct("rod-3-8", "3/8 Iron Rod", "Iron rods", 20, "length", [], { image: rod10mm }),
+  seedProduct("rod-3-8", "3/8 Iron Rod", "Iron rods", 20, "length", [], { image: rod38 }),
   seedProduct("nail-wall", "Wall Nails", "Nails", 98, "box", [], { image: wallNails }),
   seedProduct("nail-roofing", "Roofing Nails", "Nails", 50, "box", [], { popular: true, image: roofingNails }),
-  seedProduct("nail-1-inch", "1 inch Nails", "Nails", 70, "box", [], { image: wallNails }),
-  seedProduct("nail-1-5-inch", "1½ inch Nails", "Nails", 70, "box", [], { image: wallNails }),
+  seedProduct("nail-1-inch", "1 inch Nails", "Nails", 70, "box", [], { image: nail1Inch }),
+  seedProduct("nail-1-5-inch", "1½ inch Nails", "Nails", 70, "box", [], { image: nail1HalfInch }),
   seedProduct("nail-4-inch", "4 inch Nails", "Nails", 50, "box", [], { image: roofingNails }),
   seedProduct("nail-tropical", "Tropical Nails", "Nails", 150, "box", [], { image: wallNails }),
   seedProduct("roof-westhill-16", "Westhill T.16", "Roofing", 1400, "sheet", [], { popular: true, image: corrugatedRoofing }),
@@ -77,9 +85,9 @@ export const SEED_PRODUCTS = [
   seedProduct("pickaxe", "Pickaxe", "Tools", 70, "piece", [], { image: pickaxe }),
   seedProduct("hammer", "Hammer", "Tools", null, "piece", [], { image: hammer }),
   seedProduct("mason-trowel", "Mason's Trowel", "Tools", null, "piece", [], { image: masonTrowel }),
-  seedProduct("wheelbarrow", "Wheelbarrow", "Tools", null, "piece", [{ name: "Blue", price: 700 }, { name: "Silver", price: 600 }, { name: "Blue-black", price: 750 }], { image: wheelbarrow, variantImages: { Blue: wheelbarrow, Silver: wheelbarrowVariant, "Blue-black": wheelbarrow } }),
+  seedProduct("wheelbarrow", "Wheelbarrow", "Tools", null, "piece", [{ name: "Blue", price: 700 }, { name: "Silver", price: 600 }, { name: "Blue-black", price: 750 }], { image: wheelbarrowBlue, variantImages: { Blue: wheelbarrowBlue, Silver: wheelbarrowSilver, "Blue-black": wheelbarrowBlueBlack } }),
   seedProduct("leyland-paint", "Leyland Paint", "Paint", null, "tin", [{ name: "White", price: null }, { name: "Other colours", price: null }], { popular: true, image: leylandPaint }),
   seedProduct("supreme-paint", "Supreme Paint", "Paint", null, "tin", [{ name: "White", price: null }, { name: "Other colours", price: null }], { image: supremePaint }),
   seedProduct("black-net", "Black Net", "Other", 150, "roll", [], { image: blackNet }),
-  seedProduct("binding-wire", "Binding Wire Coil", "Other", null, "coil", [{ name: "Small", price: 60 }, { name: "Big", price: 70 }], { image: bindingWire })
+  seedProduct("binding-wire", "Binding Wire Coil", "Other", null, "coil", [{ name: "Small", price: 60 }, { name: "Big", price: 70 }], { image: bindingWireSmall, variantImages: { Small: bindingWireSmall, Big: bindingWireBig } })
 ];
